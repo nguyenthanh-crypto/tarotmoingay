@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#110e1d">
 <title>Tarot mỗi ngày</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app-flow.mjs?v=2"></script>
+<script type="module" src="app-flow.mjs?v=3"></script>
 <style>
   body { font-size: calc(1rem - 2px); }
   .ornament { font-size: calc(1.65rem - 2px); }
@@ -14,6 +14,7 @@
   h1 { font-size: calc(clamp(2.3rem, 8vw, 4.15rem) - 2px); }
   .moon { font-size: calc(5rem - 2px); }
   #draw { font-size: calc(1rem - 2px); }
+  #date-compact { display: none; }
   #card-button { position: relative; overflow: hidden; }
   #cover-art {
     position: absolute;
@@ -63,10 +64,104 @@
   #topic-error { color: #ffd4cf; }
   body:has(#reading:not([hidden])) > footer { padding: .35rem .75rem .6rem; line-height: 1.3; }
   @media (max-width: 37rem) {
-    main:has(#reading:not([hidden])) { display: flow-root; padding: .45rem 0 .3rem; }
-    main:has(#reading:not([hidden])) > header { margin-bottom: .35rem; }
-    main:has(#reading:not([hidden])) > .card-slot { float: left; margin: 0 .7rem .35rem 0; }
+    body:has(#reading:not([hidden])) {
+      background: radial-gradient(ellipse at 63% 4%, #382139, #22142a 64%, #140e1c 100%);
+    }
+    main:has(#reading:not([hidden])) {
+      --mobile-card-width: clamp(4.25rem, 22vw, 8rem);
+      --mobile-card-inset: clamp(.625rem, 7vw, 1.75rem);
+      --mobile-card-gap: clamp(.7rem, 5vw, 1.4rem);
+      display: flow-root;
+      width: calc(100% - 1.25rem);
+      margin: 0 auto auto;
+      padding: .25rem 0 .3rem;
+    }
+    main:has(#reading:not([hidden])) > header {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .35rem;
+      margin-bottom: clamp(.55rem, 2vw, .8rem);
+      text-align: left;
+    }
+    main:has(#reading:not([hidden])) .ornament {
+      display: block;
+      grid-row: 1;
+      grid-column: 1;
+      font-size: 0;
+      margin: 0;
+    }
+    main:has(#reading:not([hidden])) .ornament::before {
+      content: '✶';
+      color: var(--gold);
+      font: 1.45rem/1 Georgia, serif;
+    }
+    main:has(#reading:not([hidden])) h1 {
+      grid-row: 1;
+      grid-column: 2;
+      margin: 0;
+      font-size: clamp(1rem, 4.3vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+    main:has(#reading:not([hidden])) time {
+      grid-row: 1;
+      grid-column: 3;
+      color: var(--ink);
+      font: clamp(.76rem, 3.6vw, 1rem)/1.2 Georgia, serif;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    main:has(#reading:not([hidden])) #date-compact { display: inline; }
+    main:has(#reading:not([hidden])) #date-long,
+    main:has(#reading:not([hidden])) #intro {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    main:has(#reading:not([hidden])) > .card-slot { float: left; margin: 0 0 .4rem var(--mobile-card-inset); }
+    main:has(#reading:not([hidden])) .front {
+      width: var(--mobile-card-width);
+      aspect-ratio: 0.58;
+      border-radius: .55rem;
+    }
     #reading:not([hidden]) { font-size: calc(.875rem - 2px); }
+    #reading .card-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: calc(var(--mobile-card-width) / .58);
+      margin-left: calc(var(--mobile-card-inset) + var(--mobile-card-width) + var(--mobile-card-gap));
+      padding: .2rem 0 .45rem;
+      overflow-wrap: anywhere;
+    }
+    #reading .card-details h2 {
+      font-size: clamp(1.2rem, 6.7vw, 2rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -.02em;
+    }
+    #reading #english {
+      margin: .15rem 0 .55rem;
+      color: var(--ink);
+      font: italic clamp(.85rem, 4.4vw, 1.25rem)/1.16 Georgia, serif;
+    }
+    #reading #orientation {
+      margin: 0 0 .35rem;
+      padding: .13rem .58rem;
+      border: 1px solid var(--gold);
+      border-radius: 1rem;
+      font: 700 clamp(.75rem, 3.5vw, 1rem)/1.2 Georgia, serif;
+    }
+    #reading #keywords {
+      color: var(--subtle);
+      margin: 0;
+      font: 600 clamp(.74rem, 3.35vw, 1rem)/1.2 Georgia, serif;
+    }
     #topic-tabs { clear: both; }
     #reading .reflection { clear: both; }
     main:has(#reading:not([hidden])) .front figcaption { padding: .25rem; font-size: calc(.875rem - 2px); }
@@ -74,19 +169,6 @@
     body:has(#reading:not([hidden])) > footer small { display: block; line-height: 1.2; }
   }
   @media (max-width: 37rem) and (max-height: 34rem) {
-    main:has(#reading:not([hidden])) { padding-block: .25rem .2rem; }
-    main:has(#reading:not([hidden])) > header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: baseline;
-      column-gap: .45rem;
-      line-height: 1.25;
-      margin-bottom: .25rem;
-    }
-    main:has(#reading:not([hidden])) h1 { order: -1; flex-basis: 100%; margin: 0 0 .15rem; }
-    main:has(#reading:not([hidden])) time { font-size: calc(.75rem - 2px); letter-spacing: 0; }
-    main:has(#reading:not([hidden])) #intro { font-size: calc(.75rem - 2px); margin: 0; }
     #reading p { margin: .2rem 0; }
     #reading .reflection { margin-top: .35rem; padding-block: .35rem; }
   }
@@ -96,7 +178,7 @@
 <main>
   <header>
     <div class="ornament" aria-hidden="true">✧</div>
-    <time id="day"></time>
+    <time id="day"><span id="date-long"></span><span id="date-compact" aria-hidden="true"></span></time>
     <h1>Tarot mỗi ngày</h1>
     <p id="intro">Hãy để tinh thần thật thoải mái rồi tập trung nhìn vào lá bài và hỏi hôm nay vũ trụ gửi thông điệp nào cho mình.</p>
   </header>
@@ -113,10 +195,12 @@
   <button type="button" id="draw" disabled>Lật lá bài</button>
   <p id="error" role="alert" hidden></p>
   <section id="reading" aria-labelledby="name" hidden>
-    <h2 id="name" tabindex="-1"></h2>
-    <p id="english" lang="en"></p>
-    <p id="orientation"></p>
-    <p id="keywords"></p>
+    <div class="card-details">
+      <h2 id="name" tabindex="-1"></h2>
+      <p id="english" lang="en"></p>
+      <p id="orientation"></p>
+      <p id="keywords"></p>
+    </div>
     <div id="topic-tabs" role="tablist" aria-label="Chủ đề thông điệp">
       <button id="topic-overview" type="button" role="tab" aria-selected="true" aria-controls="topic-panel">Tổng quan</button>
       <button id="topic-relationships" type="button" role="tab" aria-selected="false" aria-controls="topic-panel" tabindex="-1">Tình cảm</button>
