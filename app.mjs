@@ -206,6 +206,11 @@ function refresh() {
   if (busy) return;
   const day = key(new Date());
   if (displayedDay === day) return;
+  // Keep a reading accepted before midnight visible through its reveal.
+  if (revealed && face.getAnimations().some(animation => animation.playState === 'running')) {
+    byId('intro').textContent = 'Bạn đã rút lá cho ngày này.';
+    return;
+  }
   setError();
   showBack(day);
   lock(false);
