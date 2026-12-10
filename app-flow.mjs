@@ -175,8 +175,16 @@ function illustrate(card, orientation) {
 
 function showDay(day) {
   displayedDay = day;
-  byId('day').dateTime = day;
-  byId('day').textContent = label.format(new Date(day + 'T12:00:00+07:00'));
+  const time = byId('day');
+  const fullDate = label.format(new Date(day + 'T12:00:00+07:00'));
+  time.dateTime = day;
+  const dateLabel = byId('date-long');
+  if (dateLabel) {
+    dateLabel.textContent = fullDate;
+    byId('date-compact').textContent = day.split('-').reverse().join('.');
+  } else {
+    time.textContent = fullDate;
+  }
 }
 
 function showBack(day) {
