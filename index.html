@@ -47,6 +47,23 @@
     body:has(#reading:not([hidden])) > footer { padding: .15rem .65rem .3rem; }
     body:has(#reading:not([hidden])) > footer small { display: block; line-height: 1.2; }
   }
+  @media (max-width: 37rem) and (max-height: 34rem) {
+    main:has(#reading:not([hidden])) { padding-block: .25rem .2rem; }
+    main:has(#reading:not([hidden])) > header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      column-gap: .45rem;
+      line-height: 1.25;
+      margin-bottom: .25rem;
+    }
+    main:has(#reading:not([hidden])) h1 { order: -1; flex-basis: 100%; margin: 0 0 .15rem; }
+    main:has(#reading:not([hidden])) time { font-size: .75rem; letter-spacing: 0; }
+    main:has(#reading:not([hidden])) #intro { font-size: .75rem; margin: 0; }
+    #reading p { margin: .2rem 0; }
+    #reading .reflection { margin-top: .35rem; padding-block: .35rem; }
+  }
 </style>
 </head>
 <body>
