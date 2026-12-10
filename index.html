@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#110e1d">
 <title>Tarot mỗi ngày</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=2"></script>
 </head>
 <body>
 <main>
@@ -15,51 +15,6 @@
     <time id="day"></time>
     <h1>Tarot mỗi ngày</h1>
     <p id="intro">Hãy để tinh thần thật thoải mái rồi tập trung nhìn vào lá bài và hỏi hôm nay vũ trụ gửi thông điệp nào cho mình.</p>
-  </header>
-  <div class="card-slot">
-    <button type="button" class="card back" id="card-button" aria-label="Lật lá bài" disabled>
-      <span class="back-art" aria-hidden="true"><span class="orbit"></span><span class="moon">☾</span><span class="s1">✦</span><span class="s2">✧</span><span class="s3">✧</span><span class="s4">✦</span></span>
-    </button>
-    <figure class="card front" id="face" hidden>
-      <canvas id="illustration" width="440" height="660" role="img"></canvas>
-      <figcaption id="fallback" hidden></figcaption>
-    </figure>
-  </div>
-  <button type="button" id="draw" disabled>Lật lá bài</button>
-  <p id="error" role="alert" hidden></p>
-  <section id="reading" aria-labelledby="name" hidden>
-    <h2 id="name" tabindex="-1"></h2>
-    <p id="english" lang="en"></p>
-    <p id="message"></p>
-    <p id="keywords"></p>
-    <p id="action"></p>
-    <div class="reflection">
-      <h3>Câu hỏi suy ngẫm</h3>
-      <p id="question"></p>
-    </div>
-  </section>
-  <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
-</main>
-<footer>Thông điệp mang tính gợi mở để bạn tự suy ngẫm.</footer>
-</body>
-</html>
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#110e1d">
-<title>Tarot mỗi ngày</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs"></script>
-</head>
-<body>
-<main>
-  <header>
-    <div class="ornament" aria-hidden="true">✧</div>
-    <time id="day"></time>
-    <h1>Tarot mỗi ngày</h1>
-    <p id="intro">Lật một lá để nhận thông điệp hôm nay.</p>
   </header>
   <div class="card-slot">
     <button type="button" class="card back" id="card-button" aria-label="Lật lá bài" disabled>
