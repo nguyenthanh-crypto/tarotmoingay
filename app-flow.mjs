@@ -209,10 +209,14 @@ function renderTopic(id, announce = false) {
     button.tabIndex = selected ? 0 : -1;
   }
   topicPanel.setAttribute('aria-labelledby', active.id);
-  const left = active.offsetLeft;
-  const right = left + active.offsetWidth;
-  if (left < tabList.scrollLeft) tabList.scrollLeft = left;
-  if (right > tabList.scrollLeft + tabList.clientWidth) tabList.scrollLeft = right - tabList.clientWidth;
+  if (id === 'overview') {
+    tabList.scrollLeft = 0;
+  } else {
+    const left = active.offsetLeft;
+    const right = left + active.offsetWidth;
+    if (left < tabList.scrollLeft) tabList.scrollLeft = left;
+    if (right > tabList.scrollLeft + tabList.clientWidth) tabList.scrollLeft = right - tabList.clientWidth;
+  }
 
   byId('topic-error').hidden = available;
   topicContent.hidden = !available;
