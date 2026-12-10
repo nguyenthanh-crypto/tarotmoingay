@@ -69,50 +69,54 @@ function randomCard(cards) {
   return cards[sample[0] % cards.length];
 }
 
+// Original 1909 Roses & Lilies scans, indexed by the saved card ID.
+const rwsImages = {
+  major_00: '6/6e/RWS1909_-_00_Fool.jpeg',
+  major_01: 'b/b0/RWS1909_-_01_Magician.jpeg',
+  major_02: '2/26/RWS1909_-_02_High_Priestess.jpeg',
+  major_03: '7/70/RWS1909_-_03_Empress.jpeg',
+  major_04: 'b/b4/RWS1909_-_04_Emperor.jpeg',
+  major_05: '7/70/RWS1909_-_05_Hierophant.jpeg',
+  major_06: '8/87/RWS1909_-_06_Lovers.jpeg',
+  major_07: 'a/aa/RWS1909_-_07_Chariot.jpeg',
+  major_08: '2/29/RWS1909_-_08_Strength.jpeg',
+  major_09: '2/28/RWS1909_-_09_Hermit.jpeg',
+  major_10: '8/8a/RWS1909_-_10_Wheel_of_Fortune.jpeg',
+  major_11: '4/4f/RWS1909_-_11_Justice.jpeg',
+  major_12: 'a/ab/RWS1909_-_12_Hanged_Man.jpeg',
+  major_13: 'e/e9/RWS1909_-_13_Death.jpeg',
+  major_14: '9/9e/RWS1909_-_14_Temperance.jpeg',
+  major_15: '2/26/RWS1909_-_15_Devil.jpeg',
+  major_16: '2/2a/RWS1909_-_16_Tower.jpeg',
+  major_17: '4/44/RWS1909_-_17_Star.jpeg',
+  major_18: '3/3d/RWS1909_-_18_Moon.jpeg',
+  major_19: 'e/e1/RWS1909_-_19_Sun.jpeg',
+  major_20: '8/8b/RWS1909_-_20_Judgement.jpeg',
+  major_21: 'a/a4/RWS1909_-_21_World.jpeg'
+};
+
 function illustrate(card) {
-  const canvas = byId('illustration');
+  const img = document.createElement('img');
   const fallback = byId('fallback');
-  try {
-    const ctx = canvas.getContext('2d');
-    if (!ctx || !card.glyph) throw Error('Artwork unavailable');
-    const hue = 245 + (card.number * 17 % 87);
-    const sky = ctx.createLinearGradient(0, 0, 440, 660);
-    sky.addColorStop(0, 'hsl(' + hue + ' 35% 32%)');
-    sky.addColorStop(1, 'hsl(' + hue + ' 38% 14%)');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 440, 660);
-    ctx.strokeStyle = '#e6c88c';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(17, 17, 406, 626);
-    ctx.strokeRect(28, 28, 384, 604);
-    ctx.fillStyle = '#e6c88c';
-    for (let i = 0; i < 36; i++) {
-      const x = 45 + ((i * 127 + card.number * 31) % 350);
-      const y = 84 + ((i * 113 + card.number * 47) % 480);
-      ctx.beginPath();
-      ctx.arc(x, y, i % 4 === 0 ? 2 : 1, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    for (const radius of [124, 138]) {
-      ctx.beginPath();
-      ctx.arc(220, 310, radius, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '150px Georgia, serif';
-    ctx.fillText(card.glyph + '\uFE0E', 220, 314);
-    ctx.font = '27px Georgia, serif';
-    ctx.fillText(String(card.number), 220, 69);
-    ctx.fillText(card.name, 220, 584, 350);
-    canvas.setAttribute('aria-label', card.alt || card.name);
-    canvas.hidden = false;
+  const location = rwsImages[card.id];
+
+  byId('illustration')?.remove();
+  fallback.textContent = card.name;
+  fallback.hidden = false;
+
+  if (!location) return;
+  img.id = 'illustration';
+  img.alt = card.alt || card.name;
+  img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
+  img.hidden = true;
+  img.referrerPolicy = 'no-referrer';
+  img.addEventListener('load', () => {
+    if (!img.isConnected) return;
     fallback.hidden = true;
-  } catch {
-    fallback.textContent = card.name;
-    fallback.hidden = false;
-    canvas.hidden = true;
-  }
+    img.hidden = false;
+  }, { once: true });
+  face.prepend(img);
+  img.src = 'https://upload.wikimedia.org/wikipedia/commons/' + location;
 }
 
 function showDay(day) {
