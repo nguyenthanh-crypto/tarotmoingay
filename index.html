@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app-flow.mjs?v=3"></script>
 <style>
+  h1, h2, h3, .moon { font-family: inherit; }
   body { font-size: calc(1rem - 2px); }
   .ornament { font-size: calc(1.65rem - 2px); }
   time { font-size: calc(.875rem - 2px); }
@@ -94,7 +95,7 @@
     main:has(#reading:not([hidden])) .ornament::before {
       content: '✶';
       color: var(--gold);
-      font: 1.45rem/1 Georgia, serif;
+      font: 1.45rem/1 system-ui, sans-serif;
     }
     main:has(#reading:not([hidden])) h1 {
       grid-row: 1;
@@ -108,7 +109,7 @@
       grid-row: 1;
       grid-column: 3;
       color: var(--ink);
-      font: clamp(.76rem, 3.6vw, 1rem)/1.2 Georgia, serif;
+      font: clamp(.76rem, 3.6vw, 1rem)/1.2 system-ui, sans-serif;
       letter-spacing: 0;
       white-space: nowrap;
     }
@@ -148,19 +149,19 @@
     #reading #english {
       margin: .15rem 0 .55rem;
       color: var(--ink);
-      font: italic clamp(.85rem, 4.4vw, 1.25rem)/1.16 Georgia, serif;
+      font: italic clamp(.85rem, 4.4vw, 1.25rem)/1.16 system-ui, sans-serif;
     }
     #reading #orientation {
       margin: 0 0 .35rem;
       padding: .13rem .58rem;
       border: 1px solid var(--gold);
       border-radius: 1rem;
-      font: 700 clamp(.75rem, 3.5vw, 1rem)/1.2 Georgia, serif;
+      font: 700 clamp(.75rem, 3.5vw, 1rem)/1.2 system-ui, sans-serif;
     }
     #reading #keywords {
       color: var(--subtle);
       margin: 0;
-      font: 600 clamp(.74rem, 3.35vw, 1rem)/1.2 Georgia, serif;
+      font: 600 clamp(.74rem, 3.35vw, 1rem)/1.2 system-ui, sans-serif;
     }
     #topic-tabs { clear: both; }
     #reading .reflection { clear: both; }
