@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+  --ink: #faf1dd;
+  --subtle: #d1c3d8;
+  --gold: #e6c88c;
+  --line: #cda66c55;
+  background: #110e1d;
+  color: var(--ink);
+  font: 100%/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 36%, #3a2454 0%, transparent 53%),
+    radial-gradient(ellipse at 50% 0, #261838, transparent 54%);
+}
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #ebd6aa83 1px, transparent 1.4px), radial-gradient(circle, #a78fba80 .8px, transparent 1.2px);
+  background-size: 101px 131px, 77px 89px;
+  background-position: 12px 20px, 49px 55px;
+  mask-image: radial-gradient(ellipse, transparent 24%, black 90%);
+}
+main { position: relative; width: min(100% - 2rem, 37rem); margin: auto; padding: clamp(1rem, 4vh, 3rem) 0 1.4rem; }
+.ornament { color: var(--gold); font-size: 1.65rem; line-height: 1; margin-bottom: .6rem; }
+time { font-size: .875rem; color: var(--gold); letter-spacing: .075em; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(2.3rem, 8vw, 4.15rem); letter-spacing: -.045em; line-height: 1.12; margin: .35rem 0; }
+#intro { margin: .65rem 0 1.25rem; color: var(--subtle); }
+.card-slot { perspective: 950px; width: fit-content; margin: 0 auto; }
+.card { width: clamp(8.4rem, 31svh, 13.5rem); aspect-ratio: 2 / 3; margin: 0; border-radius: .85rem; }
+.back {
+  padding: .48rem;
+  border: 1px solid var(--gold);
+  background: linear-gradient(150deg, #50376b, #201331 70%);
+  box-shadow: 0 13px 35px #09051199, 0 0 44px #a679ac33;
+  cursor: pointer;
+  transition: box-shadow .2s, translate .2s;
+}
+.back:not(:disabled):hover { translate: 0 -.2rem; box-shadow: 0 13px 40px #09051199, 0 0 48px #bf92c766; }
+.back-art {
+  position: relative;
+  display: grid;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--gold);
+  background: repeating-conic-gradient(from 45deg, #e6c88c0e 0deg 1deg, transparent 1deg 15deg);
+}
+.back-art::before { content: ""; position: absolute; inset: .38rem; border: 1px solid var(--line); border-radius: 45% / 31%; }
+.orbit { position: absolute; width: 72%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; box-shadow: 0 0 0 7px #e6c88c1c; }
+.moon { font: 5rem/1 Georgia, serif; text-shadow: 0 0 24px #e6c88c70; }
+.s1, .s2, .s3, .s4 { position: absolute; }
+.s1 { top: 8%; } .s2 { left: 11%; top: 31%; } .s3 { right: 11%; bottom: 31%; } .s4 { bottom: 8%; }
+.front { overflow: hidden; background: #271934; border: 1px solid var(--gold); box-shadow: 0 12px 35px #09051199; }
+.front canvas { width: 100%; height: 100%; display: block; }
+.front figcaption { height: 100%; display: grid; place-items: center; padding: 1rem; color: var(--gold); }
+#draw {
+  display: block; margin: 1.25rem auto 0; min-width: 11rem;
+  border: 1px solid #f3dca7; border-radius: 2rem; padding: .65rem 1.5rem;
+  background: var(--gold); color: #22172d; font: 650 1rem/1.4 system-ui, sans-serif; cursor: pointer;
+}
+#draw:not(:disabled):hover { background: #f5dda6; }
+button:disabled { cursor: wait; }
+button:focus-visible, h2:focus-visible { outline: 2px solid #fff1c9; outline-offset: 5px; }
+#error { color: #ffd4cf; }
+#reading { max-width: 32rem; margin: 1rem auto 0; }
+h2 { font-size: clamp(1.9rem, 6vw, 2.75rem); line-height: 1.14; margin: 0; }
+#english { color: var(--subtle); margin: .3rem 0 .7rem; }
+#message { margin: .5rem 0; }
+#keywords { color: var(--gold); }
+.reflection { background: #21152be8; border: 1px solid var(--line); border-radius: .8rem; padding: 1rem; margin-top: 1.2rem; }
+.reflection h3 { color: var(--gold); margin: 0 0 .3rem; font-size: 1.15rem; }
+.reflection p { margin: 0; }
+footer { position: relative; padding: .75rem 1rem 1.3rem; color: var(--subtle); font-size: .875rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
