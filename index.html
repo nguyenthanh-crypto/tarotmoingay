@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#110e1d">
 <title>Tarot mỗi ngày</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs?v=5"></script>
+<script type="module" src="app-topics.mjs"></script>
 <style>
   #card-button { position: relative; overflow: hidden; }
   #cover-art {
@@ -36,12 +36,32 @@
   #reading .reflection { margin-top: .45rem; padding: .45rem .55rem; }
   #reading .reflection h3 { font-size: 1rem; margin: 0; }
   #reading .reflection p { margin-bottom: 0; }
+  #orientation { color: var(--gold); }
+  #topic-tabs { position: relative; display: flex; gap: .3rem; overflow-x: auto; margin: .65rem 0; padding: .25rem .2rem .45rem; scrollbar-width: thin; }
+  #topic-tabs button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: #21152b;
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+    cursor: pointer;
+    padding: .5rem .7rem;
+  }
+  #topic-tabs button[aria-selected="true"] { color: #22172d; background: var(--gold); }
+  #topic-tabs button:focus-visible, #topic-panel:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  #topic-panel { overflow-wrap: break-word; }
+  #topic-content #message p + p { margin-top: .65rem; }
+  #topic-error { color: #ffd4cf; }
   body:has(#reading:not([hidden])) > footer { padding: .35rem .75rem .6rem; line-height: 1.3; }
   @media (max-width: 37rem) {
     main:has(#reading:not([hidden])) { display: flow-root; padding: .45rem 0 .3rem; }
     main:has(#reading:not([hidden])) > header { margin-bottom: .35rem; }
     main:has(#reading:not([hidden])) > .card-slot { float: left; margin: 0 .7rem .35rem 0; }
     #reading:not([hidden]) { font-size: .875rem; }
+    #topic-tabs { clear: both; }
     #reading .reflection { clear: both; }
     main:has(#reading:not([hidden])) .front figcaption { padding: .25rem; font-size: .875rem; }
     body:has(#reading:not([hidden])) > footer { padding: .15rem .65rem .3rem; }
@@ -89,12 +109,28 @@
   <section id="reading" aria-labelledby="name" hidden>
     <h2 id="name" tabindex="-1"></h2>
     <p id="english" lang="en"></p>
-    <p id="message"></p>
+    <p id="orientation"></p>
     <p id="keywords"></p>
-    <p id="action"></p>
-    <div class="reflection">
-      <h3>Câu hỏi suy ngẫm</h3>
-      <p id="question"></p>
+    <div id="topic-tabs" role="tablist" aria-label="Chủ đề thông điệp">
+      <button id="topic-overview" type="button" role="tab" aria-selected="true" aria-controls="topic-panel">Tổng quan</button>
+      <button id="topic-relationships" type="button" role="tab" aria-selected="false" aria-controls="topic-panel" tabindex="-1">Tình cảm</button>
+      <button id="topic-wellbeing" type="button" role="tab" aria-selected="false" aria-controls="topic-panel" tabindex="-1">Sức khỏe</button>
+      <button id="topic-work" type="button" role="tab" aria-selected="false" aria-controls="topic-panel" tabindex="-1">Công việc</button>
+      <button id="topic-money" type="button" role="tab" aria-selected="false" aria-controls="topic-panel" tabindex="-1">Tài chính</button>
+    </div>
+    <div id="topic-panel" role="tabpanel" aria-labelledby="topic-overview" tabindex="0">
+      <p id="topic-error" role="alert" hidden>Chưa thể hiển thị thông điệp này. Vui lòng thử lại.</p>
+      <div id="topic-content">
+        <div id="message"></div>
+        <div class="reflection" id="topic-action">
+          <h3>Một việc có thể làm hôm nay</h3>
+          <p id="action"></p>
+        </div>
+        <div class="reflection" id="topic-reflection">
+          <h3>Câu hỏi suy ngẫm</h3>
+          <p id="question"></p>
+        </div>
+      </div>
     </div>
   </section>
   <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
