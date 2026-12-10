@@ -8,12 +8,11 @@ const label = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
 });
 const storageError = 'Chưa thể lưu lá bài trên trình duyệt này. Vui lòng thử lại.';
+const intro = 'Hãy để tinh thần thật thoải mái rồi tập trung nhìn vào lá bài và hỏi hôm nay vũ trụ gửi thông điệp nào cho mình.';
 const deckError = 'Chưa thể tải bộ bài. Vui lòng thử lại.';
 let busy = false;
 let displayedDay;
 let revealed = false;
-let channel;
-try { channel = new BroadcastChannel('tarot-moi-ngay'); } catch { /* Focus refresh is still available. */ }
 
 function key(instant) {
   const parts = Object.fromEntries(date.formatToParts(instant).map(part => [part.type, part.value]));
@@ -129,8 +128,9 @@ function showBack(day) {
   face.hidden = true;
   byId('reading').hidden = true;
   byId('announcement').textContent = '';
-  byId('intro').textContent = 'Lật một lá để nhận thông điệp hôm nay.';
+  byId('intro').textContent = intro;
   controls.forEach(button => { button.hidden = false; });
+  updateControls(false);
 }
 
 function showReading(result, animate = false) {
@@ -171,25 +171,35 @@ function lock(value) {
   controls.forEach(button => { button.disabled = value; });
 }
 
-async function refresh() {
+function refresh() {
   if (busy) return;
   const day = key(new Date());
-  lock(true);
+  if (displayedDay === day) return;
+  setError();
+  showBack(day);
+  lock(false);
+}
+
+function updateControls(hasReading) {
+  const caption = hasReading ? 'Xem lại lá bài' : 'Lật lá bài';
+  controls[0].setAttribute('aria-label', caption);
+  controls[1].textContent = caption;
+}
+
+async function checkSavedReading() {
+  if (busy) return;
+  const day = key(new Date());
   try {
     const result = await reading(day);
-    if (result) {
-      showReading(result);
-      setError();
-    } else {
-      if (displayedDay !== day) setError();
-      showBack(day);
-    }
+    if (day === displayedDay && !revealed && !busy) updateControls(Boolean(result));
   } catch {
-    showBack(day);
-    setError(storageError);
-  } finally {
-    lock(false);
+    // Show a storage error only when the user tries to open the card.
   }
+}
+
+function onReturn() {
+  refresh();
+  void checkSavedReading();
 }
 
 async function draw() {
@@ -214,7 +224,6 @@ async function draw() {
     }
     const result = await reading(day, { day, card, drawnAt: instant.toISOString() });
     showReading(result, true);
-    channel?.postMessage(day);
   } catch {
     setError(storageError);
   } finally {
@@ -223,13 +232,12 @@ async function draw() {
 }
 
 controls.forEach(button => button.addEventListener('click', draw));
-if (channel) channel.onmessage = () => { void refresh(); };
-window.addEventListener('focus', refresh);
-window.addEventListener('pageshow', refresh);
+window.addEventListener('focus', onReturn);
+window.addEventListener('pageshow', onReturn);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) void refresh();
+  if (!document.hidden) onReturn();
 });
 setInterval(() => {
-  if (!document.hidden && displayedDay !== key(new Date())) void refresh();
+  if (!document.hidden && displayedDay !== key(new Date())) onReturn();
 }, 15000);
-void refresh();
+onReturn();
