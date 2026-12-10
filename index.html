@@ -6,8 +6,14 @@
 <meta name="theme-color" content="#110e1d">
 <title>Tarot mỗi ngày</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app-reader.mjs"></script>
+<script type="module" src="app-flow.mjs"></script>
 <style>
+  body { font-size: calc(1rem - 2px); }
+  .ornament { font-size: calc(1.65rem - 2px); }
+  time { font-size: calc(.875rem - 2px); }
+  h1 { font-size: calc(clamp(2.3rem, 8vw, 4.15rem) - 2px); }
+  .moon { font-size: calc(5rem - 2px); }
+  #draw { font-size: calc(1rem - 2px); }
   #card-button { position: relative; overflow: hidden; }
   #cover-art {
     position: absolute;
@@ -19,7 +25,6 @@
   }
   main:has(#reading:not([hidden])) {
     width: min(100% - 1.5rem, 50rem);
-    margin: 0 auto;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -28,14 +33,14 @@
   }
   main:has(#reading:not([hidden])) > header { grid-column: 1 / -1; }
   main:has(#reading:not([hidden])) .ornament { display: none; }
-  main:has(#reading:not([hidden])) h1 { font-size: clamp(1.5rem, 5vw, 2.75rem); }
-  main:has(#reading:not([hidden])) #intro { margin: .2rem 0; font-size: .875rem; }
+  main:has(#reading:not([hidden])) h1 { font-size: calc(clamp(1.5rem, 5vw, 2.75rem) - 2px); }
+  main:has(#reading:not([hidden])) #intro { margin: .2rem 0; font-size: calc(.875rem - 2px); }
   main:has(#reading:not([hidden])) .front { width: clamp(4.75rem, 24vw, 12rem); }
   #reading:not([hidden]) { max-width: none; margin: 0; text-align: left; line-height: 1.4; }
-  #reading h2 { font-size: clamp(1.25rem, 4.5vw, 2.5rem); }
+  #reading h2 { font-size: calc(clamp(1.25rem, 4.5vw, 2.5rem) - 2px); }
   #reading p { margin: .3rem 0; }
   #reading .reflection { margin-top: .45rem; padding: .45rem .55rem; }
-  #reading .reflection h3 { font-size: 1rem; margin: 0; }
+  #reading .reflection h3 { font-size: calc(1rem - 2px); margin: 0; }
   #reading .reflection p { margin-bottom: 0; }
   #orientation { color: var(--gold); }
   #topic-tabs { position: relative; display: flex; gap: .3rem; overflow-x: auto; margin: .65rem 0; padding: .25rem .2rem .45rem; scrollbar-width: thin; }
@@ -55,36 +60,16 @@
   #topic-tabs button:focus-visible, #topic-panel:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
   #topic-panel { overflow-wrap: break-word; }
   #topic-content #message p + p { margin-top: .65rem; }
-  #topic-pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: .35rem;
-    margin-top: .45rem;
-    color: var(--subtle);
-  }
-  #topic-pagination button {
-    min-width: 3.5rem;
-    min-height: 2.25rem;
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    padding: .2rem .5rem;
-    background: #21152b;
-    color: var(--ink);
-    cursor: pointer;
-    font: inherit;
-  }
-  #topic-pagination button[aria-disabled="true"] { color: var(--subtle); opacity: .65; cursor: default; }
   #topic-error { color: #ffd4cf; }
-  body:has(#reading:not([hidden])) > footer { margin-top: auto; padding: .35rem .75rem .6rem; line-height: 1.3; }
+  body:has(#reading:not([hidden])) > footer { padding: .35rem .75rem .6rem; line-height: 1.3; }
   @media (max-width: 37rem) {
     main:has(#reading:not([hidden])) { display: flow-root; padding: .45rem 0 .3rem; }
     main:has(#reading:not([hidden])) > header { margin-bottom: .35rem; }
     main:has(#reading:not([hidden])) > .card-slot { float: left; margin: 0 .7rem .35rem 0; }
-    #reading:not([hidden]) { font-size: .875rem; }
+    #reading:not([hidden]) { font-size: calc(.875rem - 2px); }
     #topic-tabs { clear: both; }
     #reading .reflection { clear: both; }
-    main:has(#reading:not([hidden])) .front figcaption { padding: .25rem; font-size: .875rem; }
+    main:has(#reading:not([hidden])) .front figcaption { padding: .25rem; font-size: calc(.875rem - 2px); }
     body:has(#reading:not([hidden])) > footer { padding: .15rem .65rem .3rem; }
     body:has(#reading:not([hidden])) > footer small { display: block; line-height: 1.2; }
   }
@@ -100,12 +85,10 @@
       margin-bottom: .25rem;
     }
     main:has(#reading:not([hidden])) h1 { order: -1; flex-basis: 100%; margin: 0 0 .15rem; }
-    main:has(#reading:not([hidden])) time { font-size: .75rem; letter-spacing: 0; }
-    main:has(#reading:not([hidden])) #intro { font-size: .75rem; margin: 0; }
-    main:has(#reading:not([hidden])) .front { width: 3.5rem; }
+    main:has(#reading:not([hidden])) time { font-size: calc(.75rem - 2px); letter-spacing: 0; }
+    main:has(#reading:not([hidden])) #intro { font-size: calc(.75rem - 2px); margin: 0; }
     #reading p { margin: .2rem 0; }
     #reading .reflection { margin-top: .35rem; padding-block: .35rem; }
-    #topic-tabs { margin-block: .35rem; }
   }
 </style>
 </head>
@@ -143,19 +126,24 @@
     </div>
     <div id="topic-panel" role="tabpanel" aria-labelledby="topic-overview" tabindex="0">
       <p id="topic-error" role="alert" hidden>Chưa thể hiển thị thông điệp này. Vui lòng thử lại.</p>
-      <div id="topic-content"></div>
+      <div id="topic-content">
+        <div id="message"></div>
+        <div class="reflection" id="topic-action">
+          <h3>Một việc có thể làm hôm nay</h3>
+          <p id="action"></p>
+        </div>
+        <div class="reflection" id="topic-reflection">
+          <h3>Câu hỏi suy ngẫm</h3>
+          <p id="question"></p>
+        </div>
+      </div>
     </div>
-    <nav id="topic-pagination" aria-label="Trang thông điệp" hidden>
-      <button id="topic-previous" type="button" aria-controls="topic-panel">Trước</button>
-      <span id="topic-page" role="status" aria-label="Trang hiện tại"></span>
-      <button id="topic-next" type="button" aria-controls="topic-panel">Tiếp</button>
-    </nav>
   </section>
   <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
 </main>
-<footer style="font-size:0.75rem">
+<footer style="font-size:calc(0.75rem - 2px)">
   Thông điệp mang tính gợi mở để bạn tự suy ngẫm.<br>
-  <small style="font-size:0.625rem">
+  <small style="font-size:calc(0.625rem - 2px)">
     <a href="https://commons.wikimedia.org/wiki/File:Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg" style="color:inherit">Mặt lưng “Roses &amp; Lilies” (1909)</a> · Bản quét của Saskia Jansen<br>
     Minh họa Rider–Waite–Smith (1909) của Pamela Colman Smith. Bản quét của Saskia Jansen. <a style="color:inherit" href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)">Nguồn Wikimedia Commons</a>.
   </small>
