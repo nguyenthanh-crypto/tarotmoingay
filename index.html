@@ -7,6 +7,17 @@
 <title>Tarot mỗi ngày</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs?v=3"></script>
+<style>
+  #card-button { position: relative; overflow: hidden; }
+  #cover-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #201331;
+  }
+</style>
 </head>
 <body>
 <main>
@@ -19,6 +30,7 @@
   <div class="card-slot">
     <button type="button" class="card back" id="card-button" aria-label="Lật lá bài" disabled>
       <span class="back-art" aria-hidden="true"><span class="orbit"></span><span class="moon">☾</span><span class="s1">✦</span><span class="s2">✧</span><span class="s3">✧</span><span class="s4">✦</span></span>
+      <img id="cover-art" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg/500px-Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg" width="500" height="864" alt="" referrerpolicy="no-referrer" onerror="this.hidden = true">
     </button>
     <figure class="card front" id="face" hidden>
       <canvas id="illustration" width="440" height="660" role="img"></canvas>
@@ -41,6 +53,9 @@
   </section>
   <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
 </main>
-<footer>Thông điệp mang tính gợi mở để bạn tự suy ngẫm.</footer>
+<footer>
+  Thông điệp mang tính gợi mở để bạn tự suy ngẫm.<br>
+  <a href="https://commons.wikimedia.org/wiki/File:Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg" style="color:inherit">Mặt lưng “Roses &amp; Lilies” (1909)</a> · Bản quét của Saskia Jansen
+</footer>
 </body>
 </html>
