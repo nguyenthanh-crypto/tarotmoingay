@@ -52,21 +52,39 @@ async function reading(day, candidate) {
   }
 }
 
+const requiredIds = [
+  ...Array.from({ length: 22 }, (_, i) => 'major_' + String(i).padStart(2, '0')),
+  ...['wands', 'cups', 'swords', 'pentacles'].flatMap(suit =>
+    Array.from({ length: 14 }, (_, i) => suit + '_' + String(i + 1).padStart(2, '0')))
+];
+
+function validDeck(cards) {
+  const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+  if (!Array.isArray(cards) || cards.length !== requiredIds.length) return false;
+  const validCards = cards.every(card => card?.status === 'approved' &&
+    [card.id, card.name, card.alt].every(nonempty) &&
+    /^[0-9a-f]\/[0-9a-f]{2}\/RWS1909_[-_a-zA-Z0-9]+\.jpeg$/.test(card.image) &&
+    [card.upright, card.reversed].every(content =>
+      nonempty(content?.keywords) && nonempty(content?.message)));
+  if (!validCards) return false;
+  const ids = new Set(cards.map(card => card.id));
+  return requiredIds.every(id => ids.has(id)) &&
+    new Set(cards.map(card => card.image)).size === requiredIds.length;
+}
+
 async function loadDeck() {
-  const response = await fetch(new URL('./deck.json', import.meta.url), { cache: 'no-cache' });
+  const response = await fetch(new URL('./deck-78.json', import.meta.url), { cache: 'no-cache' });
   if (!response.ok) throw Error(deckError);
-  const data = await response.json();
-  const cards = data.filter(card => card?.status === 'approved' &&
-    [card.id, card.name, card.message].every(value => typeof value === 'string' && value.trim()));
-  if (!cards.length) throw Error(deckError);
+  const cards = await response.json();
+  if (!validDeck(cards)) throw Error(deckError);
   return cards;
 }
 
-function randomCard(cards) {
+function randomIndex(length) {
   const sample = new Uint32Array(1);
-  const limit = 2 ** 32 - (2 ** 32 % cards.length);
+  const limit = 2 ** 32 - (2 ** 32 % length);
   do { crypto.getRandomValues(sample); } while (sample[0] >= limit);
-  return cards[sample[0] % cards.length];
+  return sample[0] % length;
 }
 
 // Original 1909 Roses & Lilies scans, indexed by the saved card ID.
@@ -95,10 +113,10 @@ const rwsImages = {
   major_21: 'a/a4/RWS1909_-_21_World.jpeg'
 };
 
-function illustrate(card) {
+function illustrate(card, orientation) {
   const img = document.createElement('img');
   const fallback = byId('fallback');
-  const location = rwsImages[card.id];
+  const location = card.image || rwsImages[card.id];
 
   byId('illustration')?.remove();
   fallback.textContent = card.name;
@@ -106,8 +124,9 @@ function illustrate(card) {
 
   if (!location) return;
   img.id = 'illustration';
-  img.alt = card.alt || card.name;
+  img.alt = (card.alt || card.name) + (orientation === 'reversed' ? ' (ngược)' : ' (xuôi)');
   img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
+  if (orientation === 'reversed') img.style.transform = 'rotate(180deg)';
   img.hidden = true;
   img.referrerPolicy = 'no-referrer';
   img.addEventListener('load', () => {
@@ -137,9 +156,11 @@ function showBack(day) {
   updateControls(false);
 }
 
-function showReading(result, animate = false) {
+function showReading(result) {
   if (revealed && displayedDay === result.day) return;
-  const { card, day } = result;
+  // Results saved by the original version had upright content only.
+  const { card, day, orientation = 'upright' } = result;
+  const direction = orientation === 'reversed' ? 'Lá ngược' : 'Lá xuôi';
   showDay(day);
   revealed = true;
   byId('intro').textContent = day === key(new Date())
@@ -152,16 +173,22 @@ function showReading(result, animate = false) {
   }
   byId('question').parentElement.hidden = !card.question;
   controls.forEach(button => { button.hidden = true; });
-  illustrate(card);
+  let orientationLabel = byId('orientation');
+  if (!orientationLabel) {
+    orientationLabel = document.createElement('p');
+    orientationLabel.id = 'orientation';
+    orientationLabel.style.color = 'var(--gold)';
+    byId('english').after(orientationLabel);
+  }
+  orientationLabel.textContent = direction;
+  illustrate(card, orientation);
   face.hidden = false;
   byId('reading').hidden = false;
-  if (animate) {
-    byId('name').focus({ preventScroll: true });
-    byId('announcement').textContent = card.name + '. ' + card.message;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      face.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }],
-        { duration: 500, easing: 'ease-out' });
-    }
+  byId('name').focus({ preventScroll: true });
+  byId('announcement').textContent = card.name + '. ' + direction + '. ' + card.message;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    face.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }],
+      { duration: 500, easing: 'ease-out' });
   }
 }
 
@@ -216,18 +243,26 @@ async function draw() {
   try {
     const existing = await reading(day);
     if (existing) {
-      showReading(existing, true);
+      showReading(existing);
       return;
     }
-    let card;
+    let cards;
     try {
-      card = randomCard(await loadDeck());
+      cards = await loadDeck();
     } catch {
       setError(deckError);
       return;
     }
-    const result = await reading(day, { day, card, drawnAt: instant.toISOString() });
-    showReading(result, true);
+    const { upright, reversed, ...card } = cards[randomIndex(cards.length)];
+    const orientation = randomIndex(2) === 0 ? 'upright' : 'reversed';
+    const content = orientation === 'upright' ? upright : reversed;
+    const result = await reading(day, {
+      day,
+      drawnAt: instant.toISOString(),
+      orientation,
+      card: { ...card, ...content }
+    });
+    showReading(result);
   } catch {
     setError(storageError);
   } finally {
